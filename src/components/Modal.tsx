@@ -117,6 +117,7 @@ export function Modal({ isOpen, onClose, dateString }: ModalProps) {
             youtubeUrl={state.youtubeUrl} 
             formattedDate={formattedDate} 
             place={state.place}
+            occasion={state.occasion}
           />
         )}
 
@@ -127,6 +128,7 @@ export function Modal({ isOpen, onClose, dateString }: ModalProps) {
             sponsorName={state.sponsorName} 
             type={state.type} 
             place={state.place}
+            occasion={state.occasion}
           />
         )}
       </div>
