@@ -1,28 +1,21 @@
 import React from "react";
 import { buildEmbedUrl } from "../lib/youtubeUtils";
+import { BookingSponsorDetails } from "./BookingSponsorDetails";
 
 interface ModalStateBProps {
   sponsorName: string;
   youtubeUrl: string;
   formattedDate: string;
   place: string | null;
+  occasion: string | null;
 }
 
-export function ModalStateB({ sponsorName, youtubeUrl, formattedDate, place }: ModalStateBProps) {
+export function ModalStateB({ sponsorName, youtubeUrl, formattedDate, place, occasion }: ModalStateBProps) {
   const embedUrl = buildEmbedUrl(youtubeUrl) || "";
 
   return (
     <div className="space-y-4 font-sans">
-      <div>
-        <p className="font-semibold text-[17px] text-primary-brown">
-          Seva by: {sponsorName}
-        </p>
-        {place && (
-          <p className="text-[14px] text-body-brown/80 font-medium flex items-center gap-1 mt-1">
-            <span>📍 {place}</span>
-          </p>
-        )}
-      </div>
+      <BookingSponsorDetails sponsorName={sponsorName} place={place} occasion={occasion} />
       
       {/* Responsive YouTube Embed */}
       {embedUrl ? (

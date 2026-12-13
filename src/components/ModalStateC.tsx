@@ -1,12 +1,14 @@
 import React from "react";
+import { BookingSponsorDetails } from "./BookingSponsorDetails";
 
 interface ModalStateCProps {
   sponsorName: string;
   type: "booked_today" | "booked_future" | "booked_past_no_video";
   place: string | null;
+  occasion: string | null;
 }
 
-export function ModalStateC({ sponsorName, type, place }: ModalStateCProps) {
+export function ModalStateC({ sponsorName, type, place, occasion }: ModalStateCProps) {
   let statusText = "";
   if (type === "booked_today") {
     statusText = "✨ Seva is booked and in progress today. The recording will be uploaded tomorrow!";
@@ -19,16 +21,7 @@ export function ModalStateC({ sponsorName, type, place }: ModalStateCProps) {
 
   return (
     <div className="space-y-4 font-sans">
-      <div>
-        <p className="font-semibold text-[17px] text-primary-brown">
-          Seva by: {sponsorName}
-        </p>
-        {place && (
-          <p className="text-[14px] text-body-brown/80 font-medium flex items-center gap-1 mt-1">
-            <span>📍 {place}</span>
-          </p>
-        )}
-      </div>
+      <BookingSponsorDetails sponsorName={sponsorName} place={place} occasion={occasion} />
       <p className="font-normal text-[14px] text-body-brown leading-[1.6]">
         {statusText}
       </p>

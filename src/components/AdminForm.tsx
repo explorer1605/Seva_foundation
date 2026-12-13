@@ -16,6 +16,7 @@ export function AdminForm({ onSuccess, onError }: AdminFormProps) {
   const [sponsorName,  setSponsorName]  = useState("");
   const [youtubeInput, setYoutubeInput] = useState("");
   const [placeInput,   setPlaceInput]   = useState("");
+  const [occasionInput, setOccasionInput] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [confirmOverwrite, setConfirmOverwrite] = useState(false);
 
@@ -47,10 +48,12 @@ export function AdminForm({ onSuccess, onError }: AdminFormProps) {
             setSponsorName(data.sponsor_name || "");
             setYoutubeInput(data.youtube_url || "");
             setPlaceInput(data.place || "");
+            setOccasionInput(data.occasion || "");
           } else {
             setSponsorName("");
             setYoutubeInput("");
             setPlaceInput("");
+            setOccasionInput("");
           }
           setCheckingDuplicate(false);
         },
@@ -103,6 +106,7 @@ export function AdminForm({ onSuccess, onError }: AdminFormProps) {
             sponsor_name: sponsorName.trim(),
             youtube_url,
             place:        placeInput.trim() || null,
+            occasion:     occasionInput.trim() || null,
           },
           { onConflict: "seva_date" }
         );
@@ -115,9 +119,19 @@ export function AdminForm({ onSuccess, onError }: AdminFormProps) {
 
       onSuccess(isUpdate ? "updated" : "created");
       setSevaDate(""); setSponsorName(""); 
-      setYoutubeInput(""); setPlaceInput(""); setConfirmOverwrite(false);
+      setYoutubeInput(""); setPlaceInput(""); setOccasionInput(""); setConfirmOverwrite(false);
     } catch (err) {
-      onError(err instanceof Error ? err.message : "Something went wrong.");
+      console.error("Failed to save booking:", err);
+      const message =
+        err instanceof Error
+          ? err.message
+          : typeof err === "object" &&
+              err !== null &&
+              "message" in err &&
+              typeof (err as { message: unknown }).message === "string"
+            ? (err as { message: string }).message
+            : "Something went wrong.";
+      onError(message);
     } finally {
       setIsSubmitting(false);
     }
@@ -195,6 +209,21 @@ export function AdminForm({ onSuccess, onError }: AdminFormProps) {
           value={placeInput}
           onChange={(e) => setPlaceInput(e.target.value)}
           placeholder="e.g. Vrindavan"
+          className="w-full border border-[#EBE4D8] rounded-lg p-3 text-[15px] bg-[#FBF8F3]/30 focus:ring-2 focus:ring-[#3D2D20]/10 focus:border-[#3D2D20] focus:outline-none"
+        />
+      </div>
+
+      {/* Occasion */}
+      <div>
+        <label className="block text-[14px] font-medium text-[#5C4A3E] mb-1.5" htmlFor="occasion">
+          Occasion (optional)
+        </label>
+        <input
+          id="occasion"
+          type="text"
+          value={occasionInput}
+          onChange={(e) => setOccasionInput(e.target.value)}
+          placeholder="e.g. Birthday, Anniversary"
           className="w-full border border-[#EBE4D8] rounded-lg p-3 text-[15px] bg-[#FBF8F3]/30 focus:ring-2 focus:ring-[#3D2D20]/10 focus:border-[#3D2D20] focus:outline-none"
         />
       </div>
